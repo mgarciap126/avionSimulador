@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="avion.js"></script>
+    <script src="panel.js"></script>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<!--
+Partes:
+ · CSS
+ · js  panel.js-> (controlador) 
+ · js  avion.js-> (lógica) 
+ · HTML -> (vista) inicia el objeto y llama a los métodos desde botones
+ 
+ Propiedades y métodos de la clase Avión:
+ - marca (string)
+ - modelo (string)
+ - velocidad (int)
+ - altitud (float)
+ - estado (int)
+    Tipos estados:
+    0 apagado
+    1 en tierra
+    2 despegando
+    3 crucero
+    4 aterrizando
+    -1 estrellado
+    default '-'
+
+En cada llamada en cualquier método tiene que devolver una cadena de texto con la acción
+realizada y los valores actuales de las propiedades del avión.
+Métodos:
+- arrancar(): si el estado es 0 lo pone a 1
+- apagar(): si el estado es 1 lo pone a 0
+- acelerar(valor): aumenta la velocidad en valor si el estado es 2 o 3
+- frenar(valor): disminuye la velocidad en valorsi el estado es 2 o 3
+- despegar(): inclinarlo y ponerlo en modo vuelo, eleva un poco 
+si el estado es 1 y la velocidad es mayor a 200 pone el estado a 2 y la altitud a 1000
+- ascender(valor): aumenta la altitud en valor si el estado es 2 o 3
+- descender(valor): disminuye la altitud en valor si el estado es 3 o 4
+- aterrizar(): para bajo el morro, sacar el tren de aterrizaje,
+si el estado es 3 y la altitud es menor a 1000 pone el estado a 4 y la altitud a 0
+- crucero(): si el estado es 2 pone el estado a 3
+- reset(): pone la velocidad y altitud a 0 y el estado a 0
+
+Dos clases que hereden de avión:
+* monomotor: tiene una propiedad número de motores (1)
+* bimotor: tiene una propiedad numero de motores (2)
+
+-->
+<body>
+    <div id="divContenedor">
+    </div>
+    <script>
+        // ZONA DE ARRANQUE (MAIN)
+        // 1. Buscamos el div
+        const elDiv = document.getElementById("divContenedor");
+        // 2. Creamos el avión
+        const miAvion = new Bimotor("Boeing", "747");
+        // 3. Creamos el Panel pasándole el div y el avión
+        const miPanel = new Panel(elDiv, miAvion);
+    </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #222;
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* EL DIV CONTENEDOR (Es la ventana al mundo) */
+#divContenedor {
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    background-size: cover; /* La imagen cubre todo */
+    background-position: center;
+    position: relative; /* Para poder posicionar el panel abajo */
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    transition: background-image 0.5s ease; /* Cambio de imagen suave */
+}
+
+/* EL CUADRADITO RECTANGULAR INFERIOR (DASHBOARD) */
+.dashboard {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 160px; /* Altura del panel de mandos */
+    background-color: rgba(0, 0, 0, 0.85); /* Negro semitransparente */
+    border-top: 3px solid #444;
+    display: flex; /* Para poner info a la izq y botones a la derecha */
+    padding: 10px;
+    box-sizing: border-box;
+    color: #0f0; /* Texto verde hacker */
+}
+
+/* Parte Izquierda: Pantalla de Datos */
+.info-pantalla {
+    width: 35%;
+    border-right: 2px solid #444;
+    padding: 10px;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.mensaje-log {
+    color: white;
+    font-weight: bold;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed #555;
+    padding-bottom: 5px;
+}
+
+/* Parte Derecha: Botonera */
+.botonera {
+    width: 65%;
+    padding-left: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Estilo de los botones generados */
+button {
+    background: #333;
+    color: white;
+    border: 1px solid #666;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+button:hover { background: #555; }
+button:active { background: #0f0; color: black; }
+
+/* Colores específicos para tipos de botón */
+.btn-rojo { border-color: #e74c3c; color: #e74c3c; }
+.btn-verde { border-color: #2ecc71; color: #2ecc71; }
+.btn-azul { border-color: #3498db; color: #3498db; }
